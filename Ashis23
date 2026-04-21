@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashis Pati | Math Teacher</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f7fa;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(135deg, #2b5876, #4e4376);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section {
+    margin: 40px 0;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #4e4376;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #4e4376;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: gray;
+}
+
+.contact {
+    text-align: center;
+    background: #4e4376;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Ashis Pati</h1>
+    <p>M.Sc in Mathematics | Expert Teacher</p>
+    <p>Concept Clarity | Practice | Guaranteed Results</p>
+</header>
+
+<div class="container">
+
+<!-- ABOUT -->
+<div class="section">
+<h2>👨‍🏫 About Me</h2>
+<div class="card">
+<p>Experienced mathematics teacher providing home and batch tuition with strong focus on concepts and exam preparation.</p>
+</div>
+</div>
+
+<!-- CLASSES -->
+<div class="section">
+<h2>📚 Classes Offered</h2>
+<div class="card">
+<ul>
+<li>Class 8–12</li>
+</ul>
+</div>
+</div>
+
+<!-- JEE -->
+<div class="section">
+<h2>🎯 JEE Main & Advanced Program</h2>
+<div class="card">
+<p><strong>Crack JEE with Strong Concepts & Smart Practice</strong></p>
+<ul>
+<li>Full syllabus coverage</li>
+<li>Advanced problem solving</li>
+<li>Mock tests & PYQ analysis</li>
+<li>Doubt clearing sessions</li>
+<li>Time management strategies</li>
+</ul>
+</div>
+</div>
+
+<!-- TEACHING -->
+<div class="section">
+<h2>🎯 Teaching Approach</h2>
+<div class="card">
+<ul>
+<li>Concept-first learning</li>
+<li>Regular practice</li>
+<li>Exam-oriented preparation</li>
+<li>Personal attention</li>
+</ul>
+</div>
+</div>
+
+<!-- REVIEWS -->
+<div class="section">
+<h2>🌟 Reviews</h2>
+<div class="card">
+<p>⭐ Excellent teaching style</p>
+<p>⭐ Improved scores quickly</p>
+<p>⭐ Best for board & competitive exams</p>
+</div>
+</div>
+
+<!-- FORM -->
+<div class="section">
+<h2>📝 Admission Form</h2>
+<div class="card">
+
+<p><strong>Enroll Now!</strong> Limited seats available.</p>
+
+<form id="form">
+
+<input type="text" id="studentName" placeholder="Student Name" required>
+<input type="text" id="parentName" placeholder="Parent Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+<input type="email" id="email" placeholder="Email">
+
+<select id="class" required>
+<option value="">Select Class</option>
+<option>Class 8</option>
+<option>Class 9</option>
+<option>Class 10</option>
+<option>Class 11</option>
+<option>Class 12</option>
+</select>
+
+<textarea id="address" placeholder="Address"></textarea>
+
+<button type="submit" id="btn">Apply for Admission</button>
+
+</form>
+
+</div>
+</div>
+
+<!-- CONTACT -->
+<div class="section contact">
+<h2>📞 Contact</h2>
+<p>Call / WhatsApp: 9933825908</p>
+<p>Bankura, Gandhi Nagar, Lane 10</p>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Ashis Pati
+</div>
+
+<script>
+const scriptURL = "PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
+
+document.getElementById("form").addEventListener("submit", function(e) {
+e.preventDefault();
+
+const btn = document.getElementById("btn");
+btn.innerText = "Submitting...";
+btn.disabled = true;
+
+const data = {
+studentName: document.getElementById("studentName").value,
+parentName: document.getElementById("parentName").value,
+phone: document.getElementById("phone").value,
+email: document.getElementById("email").value,
+class: document.getElementById("class").value,
+address: document.getElementById("address").value
+};
+
+// backup
+localStorage.setItem("studentName", data.studentName);
+
+// send to Google Sheets
+fetch(scriptURL, {
+method: "POST",
+body: JSON.stringify(data)
+})
+.then(res => res.text())
+.then(() => {
+
+let msg = `New Admission:%0A
+Name: ${data.studentName}%0A
+Parent: ${data.parentName}%0A
+Phone: ${data.phone}%0A
+Class: ${data.class}`;
+
+window.open(`https://wa.me/919933825908?text=${msg}`, "_blank");
+
+// redirect
+window.location.href = "thankyou.html";
+
+})
+.catch(() => {
+alert("Error! Try again.");
+btn.innerText = "Apply for Admission";
+btn.disabled = false;
+});
+});
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Thank You</title>
+<style>
+body {
+font-family: Arial;
+text-align: center;
+padding: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Thank You, <span id="name"></span>!</h1>
+<p>Your admission is submitted.</p>
+<p>We will contact you soon.</p>
+
+<script>
+document.getElementById("name").innerText = localStorage.getItem("studentName");
+</script>
+
+</body>
+</html>
